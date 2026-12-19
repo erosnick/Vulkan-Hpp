@@ -363,6 +363,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
             PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceScreenPresentationSupportQNX" ) );
 #  endif /*VK_USE_PLATFORM_SCREEN_QNX*/
 
+          //=== VK_NV_application_driver_state ===
+          vkGetApplicationDriverStateDataNV = PFN_vkGetApplicationDriverStateDataNV( vkGetInstanceProcAddr( instance, "vkGetApplicationDriverStateDataNV" ) );
+          vkRestoreApplicationDriverStateNV = PFN_vkRestoreApplicationDriverStateNV( vkGetInstanceProcAddr( instance, "vkRestoreApplicationDriverStateNV" ) );
+
           //=== VK_ARM_tensors ===
           vkGetPhysicalDeviceExternalTensorPropertiesARM =
             PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceExternalTensorPropertiesARM" ) );
@@ -374,6 +378,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
           //=== VK_NV_cooperative_vector ===
           vkGetPhysicalDeviceCooperativeVectorPropertiesNV =
             PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesNV" ) );
+          if ( !vkGetPhysicalDeviceCooperativeVectorPropertiesEXT )
+            vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
 
           //=== VK_KHR_cooperative_matrix ===
           vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR =
@@ -428,6 +434,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
           //=== VK_NV_internal_handle ===
           vkGetPhysicalDeviceInternalHandleNV =
             PFN_vkGetPhysicalDeviceInternalHandleNV( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceInternalHandleNV" ) );
+
+          //=== VK_EXT_cooperative_vector ===
+          vkGetPhysicalDeviceCooperativeVectorPropertiesEXT =
+            PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT( vkGetInstanceProcAddr( instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT" ) );
 
           vkGetDeviceProcAddr = PFN_vkGetDeviceProcAddr( vkGetInstanceProcAddr( instance, "vkGetDeviceProcAddr" ) );
         }
@@ -700,6 +710,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         PFN_dummy vkGetPhysicalDeviceScreenPresentationSupportQNX_placeholder = 0;
 #  endif /*VK_USE_PLATFORM_SCREEN_QNX*/
 
+        //=== VK_NV_application_driver_state ===
+        PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV = 0;
+        PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV = 0;
+
         //=== VK_ARM_tensors ===
         PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM vkGetPhysicalDeviceExternalTensorPropertiesARM = 0;
 
@@ -755,6 +769,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
         //=== VK_NV_internal_handle ===
         PFN_vkGetPhysicalDeviceInternalHandleNV vkGetPhysicalDeviceInternalHandleNV = 0;
+
+        //=== VK_EXT_cooperative_vector ===
+        PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = 0;
 
         PFN_vkGetDeviceProcAddr vkGetDeviceProcAddr = 0;
       };
@@ -1959,8 +1976,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
           //=== VK_NV_cooperative_vector ===
           vkConvertCooperativeVectorMatrixNV = PFN_vkConvertCooperativeVectorMatrixNV( vkGetDeviceProcAddr( device, "vkConvertCooperativeVectorMatrixNV" ) );
+          if ( !vkConvertCooperativeVectorMatrixEXT )
+            vkConvertCooperativeVectorMatrixEXT = vkConvertCooperativeVectorMatrixNV;
           vkCmdConvertCooperativeVectorMatrixNV =
             PFN_vkCmdConvertCooperativeVectorMatrixNV( vkGetDeviceProcAddr( device, "vkCmdConvertCooperativeVectorMatrixNV" ) );
+          if ( !vkCmdConvertCooperativeVectorMatrixEXT )
+            vkCmdConvertCooperativeVectorMatrixEXT = vkCmdConvertCooperativeVectorMatrixNV;
 
           //=== VK_NV_low_latency2 ===
           vkSetLatencySleepModeNV  = PFN_vkSetLatencySleepModeNV( vkGetDeviceProcAddr( device, "vkSetLatencySleepModeNV" ) );
@@ -2103,6 +2124,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
           //=== VK_EXT_primitive_restart_index ===
           vkCmdSetPrimitiveRestartIndexEXT = PFN_vkCmdSetPrimitiveRestartIndexEXT( vkGetDeviceProcAddr( device, "vkCmdSetPrimitiveRestartIndexEXT" ) );
+
+          //=== VK_EXT_cooperative_vector ===
+          vkConvertCooperativeVectorMatrixEXT = PFN_vkConvertCooperativeVectorMatrixEXT( vkGetDeviceProcAddr( device, "vkConvertCooperativeVectorMatrixEXT" ) );
+          vkCmdConvertCooperativeVectorMatrixEXT =
+            PFN_vkCmdConvertCooperativeVectorMatrixEXT( vkGetDeviceProcAddr( device, "vkCmdConvertCooperativeVectorMatrixEXT" ) );
         }
 
       public:
@@ -3212,6 +3238,10 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
         //=== VK_EXT_primitive_restart_index ===
         PFN_vkCmdSetPrimitiveRestartIndexEXT vkCmdSetPrimitiveRestartIndexEXT = 0;
+
+        //=== VK_EXT_cooperative_vector ===
+        PFN_vkConvertCooperativeVectorMatrixEXT    vkConvertCooperativeVectorMatrixEXT    = 0;
+        PFN_vkCmdConvertCooperativeVectorMatrixEXT vkCmdConvertCooperativeVectorMatrixEXT = 0;
       };
     }  // namespace detail
 
@@ -4358,6 +4388,16 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       VULKAN_HPP_NODISCARD Bool32 getScreenPresentationSupportQNX( uint32_t queueFamilyIndex, struct _screen_window & window ) const VULKAN_HPP_NOEXCEPT;
 #  endif /*VK_USE_PLATFORM_SCREEN_QNX*/
 
+      //=== VK_NV_application_driver_state ===
+
+      // wrapper function for command vkGetApplicationDriverStateDataNV, see
+      // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetApplicationDriverStateDataNV.html
+      VULKAN_HPP_NODISCARD typename ResultValueType<std::vector<uint8_t>>::type getApplicationDriverStateDataNV() const;
+
+      // wrapper function for command vkRestoreApplicationDriverStateNV, see
+      // https://registry.khronos.org/vulkan/specs/latest/man/html/vkRestoreApplicationDriverStateNV.html
+      typename ResultValueType<void>::type restoreApplicationDriverStateNV( ApplicationDriverStateRestoreInfoNV const & restoreInfo ) const;
+
       //=== VK_ARM_tensors ===
 
       // wrapper function for command vkGetPhysicalDeviceExternalTensorPropertiesARM, see
@@ -4376,7 +4416,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesNV, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html
-      VULKAN_HPP_NODISCARD typename ResultValueType<std::vector<CooperativeVectorPropertiesNV>>::type getCooperativeVectorPropertiesNV() const;
+      VULKAN_HPP_NODISCARD typename ResultValueType<std::vector<CooperativeVectorPropertiesEXT>>::type getCooperativeVectorPropertiesNV() const;
 
       //=== VK_KHR_cooperative_matrix ===
 
@@ -4460,6 +4500,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       // wrapper function for command vkGetPhysicalDeviceInternalHandleNV, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceInternalHandleNV.html
       VULKAN_HPP_NODISCARD InternalHandleNV getInternalHandleNV() const VULKAN_HPP_NOEXCEPT;
+
+      //=== VK_EXT_cooperative_vector ===
+
+      // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesEXT, see
+      // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html
+      VULKAN_HPP_NODISCARD typename ResultValueType<std::vector<CooperativeVectorPropertiesEXT>>::type getCooperativeVectorPropertiesEXT() const;
 
     private:
       VULKAN_HPP_NAMESPACE::PhysicalDevice m_physicalDevice = {};
@@ -5966,7 +6012,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       // wrapper function for command vkConvertCooperativeVectorMatrixNV, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixNV.html
-      VULKAN_HPP_NODISCARD Result convertCooperativeVectorMatrixNV( ConvertCooperativeVectorMatrixInfoNV const & info ) const;
+      typename ResultValueType<void>::type convertCooperativeVectorMatrixNV( ConvertCooperativeVectorMatrixInfoEXT const & info ) const;
 
       //=== VK_ARM_data_graph ===
 
@@ -6133,6 +6179,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       // wrapper function for command vkGetDeviceInternalHandleNV, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceInternalHandleNV.html
       VULKAN_HPP_NODISCARD InternalHandleNV getInternalHandleNV() const VULKAN_HPP_NOEXCEPT;
+
+      //=== VK_EXT_cooperative_vector ===
+
+      // wrapper function for command vkConvertCooperativeVectorMatrixEXT, see
+      // https://registry.khronos.org/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixEXT.html
+      typename ResultValueType<void>::type convertCooperativeVectorMatrixEXT( ConvertCooperativeVectorMatrixInfoEXT const & info ) const;
 
     private:
       VULKAN_HPP_NAMESPACE::Device              m_device    = {};
@@ -8471,7 +8523,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
       // wrapper function for command vkCmdConvertCooperativeVectorMatrixNV, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixNV.html
-      void convertCooperativeVectorMatrixNV( ArrayProxy<ConvertCooperativeVectorMatrixInfoNV const> const & infos ) const VULKAN_HPP_NOEXCEPT;
+      void convertCooperativeVectorMatrixNV( ArrayProxy<ConvertCooperativeVectorMatrixInfoEXT const> const & infos ) const VULKAN_HPP_NOEXCEPT;
 
       //=== VK_ARM_data_graph ===
 
@@ -8608,6 +8660,12 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       // wrapper function for command vkCmdSetPrimitiveRestartIndexEXT, see
       // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPrimitiveRestartIndexEXT.html
       void setPrimitiveRestartIndexEXT( uint32_t primitiveRestartIndex VULKAN_HPP_DEFAULT_ASSIGNMENT( {} ) ) const VULKAN_HPP_NOEXCEPT;
+
+      //=== VK_EXT_cooperative_vector ===
+
+      // wrapper function for command vkCmdConvertCooperativeVectorMatrixEXT, see
+      // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixEXT.html
+      void convertCooperativeVectorMatrixEXT( ArrayProxy<ConvertCooperativeVectorMatrixInfoEXT const> const & infos ) const VULKAN_HPP_NOEXCEPT;
 
     private:
       VULKAN_HPP_NAMESPACE::Device        m_device        = {};
@@ -27707,6 +27765,53 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       return static_cast<DeviceAddress>( result_ );
     }
 
+    //=== VK_NV_application_driver_state ===
+
+    // wrapper function for command vkGetApplicationDriverStateDataNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetApplicationDriverStateDataNV.html
+    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE typename ResultValueType<std::vector<uint8_t>>::type PhysicalDevice::getApplicationDriverStateDataNV() const
+    {
+      VULKAN_HPP_ASSERT( getDispatcher()->vkGetApplicationDriverStateDataNV &&
+                         "Function <vkGetApplicationDriverStateDataNV> requires <VK_NV_application_driver_state>" );
+
+      std::vector<uint8_t> data;
+      size_t               dataSize;
+      Result               result_;
+      do
+      {
+        result_ =
+          static_cast<Result>( getDispatcher()->vkGetApplicationDriverStateDataNV( static_cast<VkPhysicalDevice>( m_physicalDevice ), &dataSize, nullptr ) );
+        if ( ( result_ == Result::eSuccess ) && dataSize )
+        {
+          data.resize( dataSize );
+          result_ = static_cast<Result>( getDispatcher()->vkGetApplicationDriverStateDataNV(
+            static_cast<VkPhysicalDevice>( m_physicalDevice ), &dataSize, reinterpret_cast<void *>( data.data() ) ) );
+        }
+      } while ( result_ == Result::eIncomplete );
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::getApplicationDriverStateDataNV" );
+      VULKAN_HPP_ASSERT( dataSize <= data.size() );
+      if ( dataSize < data.size() )
+      {
+        data.resize( dataSize );
+      }
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result_, std::move( data ) );
+    }
+
+    // wrapper function for command vkRestoreApplicationDriverStateNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkRestoreApplicationDriverStateNV.html
+    VULKAN_HPP_INLINE typename ResultValueType<void>::type
+      PhysicalDevice::restoreApplicationDriverStateNV( ApplicationDriverStateRestoreInfoNV const & restoreInfo ) const
+    {
+      VULKAN_HPP_ASSERT( getDispatcher()->vkRestoreApplicationDriverStateNV &&
+                         "Function <vkRestoreApplicationDriverStateNV> requires <VK_NV_application_driver_state>" );
+
+      Result result_ = static_cast<Result>( getDispatcher()->vkRestoreApplicationDriverStateNV(
+        static_cast<VkPhysicalDevice>( m_physicalDevice ), reinterpret_cast<VkApplicationDriverStateRestoreInfoNV const *>( &restoreInfo ) ) );
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::restoreApplicationDriverStateNV" );
+
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result_ );
+    }
+
 #  if defined( VK_USE_PLATFORM_OHOS )
     //=== VK_OHOS_external_memory ===
 
@@ -28824,15 +28929,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesNV, see
     // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE typename ResultValueType<std::vector<CooperativeVectorPropertiesNV>>::type
+    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE typename ResultValueType<std::vector<CooperativeVectorPropertiesEXT>>::type
                          PhysicalDevice::getCooperativeVectorPropertiesNV() const
     {
       VULKAN_HPP_ASSERT( getDispatcher()->vkGetPhysicalDeviceCooperativeVectorPropertiesNV &&
-                         "Function <vkGetPhysicalDeviceCooperativeVectorPropertiesNV> requires <VK_NV_cooperative_vector>" );
+                         "Function <vkGetPhysicalDeviceCooperativeVectorPropertiesNV> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
 
-      std::vector<CooperativeVectorPropertiesNV> properties;
-      uint32_t                                   propertyCount;
-      Result                                     result_;
+      std::vector<CooperativeVectorPropertiesEXT> properties;
+      uint32_t                                    propertyCount;
+      Result                                      result_;
       do
       {
         result_ = static_cast<Result>(
@@ -28841,7 +28946,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
         {
           properties.resize( propertyCount );
           result_ = static_cast<Result>( getDispatcher()->vkGetPhysicalDeviceCooperativeVectorPropertiesNV(
-            static_cast<VkPhysicalDevice>( m_physicalDevice ), &propertyCount, reinterpret_cast<VkCooperativeVectorPropertiesNV *>( properties.data() ) ) );
+            static_cast<VkPhysicalDevice>( m_physicalDevice ), &propertyCount, reinterpret_cast<VkCooperativeVectorPropertiesEXT *>( properties.data() ) ) );
         }
       } while ( result_ == Result::eIncomplete );
       VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::getCooperativeVectorPropertiesNV" );
@@ -28855,29 +28960,28 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     // wrapper function for command vkConvertCooperativeVectorMatrixNV, see
     // https://registry.khronos.org/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixNV.html
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result Device::convertCooperativeVectorMatrixNV( ConvertCooperativeVectorMatrixInfoNV const & info ) const
+    VULKAN_HPP_INLINE typename ResultValueType<void>::type Device::convertCooperativeVectorMatrixNV( ConvertCooperativeVectorMatrixInfoEXT const & info ) const
     {
       VULKAN_HPP_ASSERT( getDispatcher()->vkConvertCooperativeVectorMatrixNV &&
-                         "Function <vkConvertCooperativeVectorMatrixNV> requires <VK_NV_cooperative_vector>" );
+                         "Function <vkConvertCooperativeVectorMatrixNV> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
 
       Result result_ = static_cast<Result>( getDispatcher()->vkConvertCooperativeVectorMatrixNV(
-        static_cast<VkDevice>( m_device ), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoNV const *>( &info ) ) );
-      VULKAN_HPP_NAMESPACE::detail::resultCheck(
-        result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::Device::convertCooperativeVectorMatrixNV", { Result::eSuccess, Result::eIncomplete } );
+        static_cast<VkDevice>( m_device ), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT const *>( &info ) ) );
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::Device::convertCooperativeVectorMatrixNV" );
 
-      return static_cast<Result>( result_ );
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result_ );
     }
 
     // wrapper function for command vkCmdConvertCooperativeVectorMatrixNV, see
     // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixNV.html
     VULKAN_HPP_INLINE void
-      CommandBuffer::convertCooperativeVectorMatrixNV( ArrayProxy<ConvertCooperativeVectorMatrixInfoNV const> const & infos ) const VULKAN_HPP_NOEXCEPT
+      CommandBuffer::convertCooperativeVectorMatrixNV( ArrayProxy<ConvertCooperativeVectorMatrixInfoEXT const> const & infos ) const VULKAN_HPP_NOEXCEPT
     {
       VULKAN_HPP_ASSERT( getDispatcher()->vkCmdConvertCooperativeVectorMatrixNV &&
-                         "Function <vkCmdConvertCooperativeVectorMatrixNV> requires <VK_NV_cooperative_vector>" );
+                         "Function <vkCmdConvertCooperativeVectorMatrixNV> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
 
       getDispatcher()->vkCmdConvertCooperativeVectorMatrixNV(
-        static_cast<VkCommandBuffer>( m_commandBuffer ), infos.size(), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoNV const *>( infos.data() ) );
+        static_cast<VkCommandBuffer>( m_commandBuffer ), infos.size(), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT const *>( infos.data() ) );
     }
 
     //=== VK_NV_low_latency2 ===
@@ -30276,6 +30380,65 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                          "Function <vkCmdSetPrimitiveRestartIndexEXT> requires <VK_EXT_primitive_restart_index>" );
 
       getDispatcher()->vkCmdSetPrimitiveRestartIndexEXT( static_cast<VkCommandBuffer>( m_commandBuffer ), primitiveRestartIndex );
+    }
+
+    //=== VK_EXT_cooperative_vector ===
+
+    // wrapper function for command vkGetPhysicalDeviceCooperativeVectorPropertiesEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html
+    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE typename ResultValueType<std::vector<CooperativeVectorPropertiesEXT>>::type
+                         PhysicalDevice::getCooperativeVectorPropertiesEXT() const
+    {
+      VULKAN_HPP_ASSERT( getDispatcher()->vkGetPhysicalDeviceCooperativeVectorPropertiesEXT &&
+                         "Function <vkGetPhysicalDeviceCooperativeVectorPropertiesEXT> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
+
+      std::vector<CooperativeVectorPropertiesEXT> properties;
+      uint32_t                                    propertyCount;
+      Result                                      result_;
+      do
+      {
+        result_ = static_cast<Result>(
+          getDispatcher()->vkGetPhysicalDeviceCooperativeVectorPropertiesEXT( static_cast<VkPhysicalDevice>( m_physicalDevice ), &propertyCount, nullptr ) );
+        if ( ( result_ == Result::eSuccess ) && propertyCount )
+        {
+          properties.resize( propertyCount );
+          result_ = static_cast<Result>( getDispatcher()->vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(
+            static_cast<VkPhysicalDevice>( m_physicalDevice ), &propertyCount, reinterpret_cast<VkCooperativeVectorPropertiesEXT *>( properties.data() ) ) );
+        }
+      } while ( result_ == Result::eIncomplete );
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::getCooperativeVectorPropertiesEXT" );
+      VULKAN_HPP_ASSERT( propertyCount <= properties.size() );
+      if ( propertyCount < properties.size() )
+      {
+        properties.resize( propertyCount );
+      }
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result_, std::move( properties ) );
+    }
+
+    // wrapper function for command vkConvertCooperativeVectorMatrixEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixEXT.html
+    VULKAN_HPP_INLINE typename ResultValueType<void>::type Device::convertCooperativeVectorMatrixEXT( ConvertCooperativeVectorMatrixInfoEXT const & info ) const
+    {
+      VULKAN_HPP_ASSERT( getDispatcher()->vkConvertCooperativeVectorMatrixEXT &&
+                         "Function <vkConvertCooperativeVectorMatrixEXT> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
+
+      Result result_ = static_cast<Result>( getDispatcher()->vkConvertCooperativeVectorMatrixEXT(
+        static_cast<VkDevice>( m_device ), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT const *>( &info ) ) );
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result_, VULKAN_HPP_RAII_NAMESPACE_STRING "::Device::convertCooperativeVectorMatrixEXT" );
+
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result_ );
+    }
+
+    // wrapper function for command vkCmdConvertCooperativeVectorMatrixEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdConvertCooperativeVectorMatrixEXT.html
+    VULKAN_HPP_INLINE void
+      CommandBuffer::convertCooperativeVectorMatrixEXT( ArrayProxy<ConvertCooperativeVectorMatrixInfoEXT const> const & infos ) const VULKAN_HPP_NOEXCEPT
+    {
+      VULKAN_HPP_ASSERT( getDispatcher()->vkCmdConvertCooperativeVectorMatrixEXT &&
+                         "Function <vkCmdConvertCooperativeVectorMatrixEXT> requires <VK_EXT_cooperative_vector> or <VK_NV_cooperative_vector>" );
+
+      getDispatcher()->vkCmdConvertCooperativeVectorMatrixEXT(
+        static_cast<VkCommandBuffer>( m_commandBuffer ), infos.size(), reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT const *>( infos.data() ) );
     }
 
     //====================
