@@ -10829,56 +10829,6 @@ VULKAN_HPP_EXPORT namespace std
     }
   };
 
-#  if defined( VK_ENABLE_BETA_EXTENSIONS )
-  //=== VK_KHR_portability_subset ===
-
-#    if defined( VK_ENABLE_BETA_EXTENSIONS )
-  template <>
-  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDevicePortabilitySubsetFeaturesKHR>
-  {
-    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDevicePortabilitySubsetFeaturesKHR const & physicalDevicePortabilitySubsetFeaturesKHR ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      std::size_t seed = 0;
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.sType );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.pNext );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.constantAlphaColorBlendFactors );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.events );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.imageViewFormatReinterpretation );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.imageViewFormatSwizzle );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.imageView2DOn3DImage );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.multisampleArrayImage );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.mutableComparisonSamplers );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.pointPolygons );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.samplerMipLodBias );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.separateStencilMaskRef );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.shaderSampleRateInterpolationFunctions );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.tessellationIsolines );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.tessellationPointMode );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.triangleFans );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetFeaturesKHR.vertexAttributeAccessBeyondStride );
-      return seed;
-    }
-  };
-#    endif /*VK_ENABLE_BETA_EXTENSIONS*/
-
-#    if defined( VK_ENABLE_BETA_EXTENSIONS )
-  template <>
-  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDevicePortabilitySubsetPropertiesKHR>
-  {
-    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDevicePortabilitySubsetPropertiesKHR const & physicalDevicePortabilitySubsetPropertiesKHR ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      std::size_t seed = 0;
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetPropertiesKHR.sType );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetPropertiesKHR.pNext );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDevicePortabilitySubsetPropertiesKHR.minVertexInputBindingStrideAlignment );
-      return seed;
-    }
-  };
-#    endif /*VK_ENABLE_BETA_EXTENSIONS*/
-#  endif   /*VK_ENABLE_BETA_EXTENSIONS*/
-
   //=== VK_NV_shading_rate_image ===
 
   template <>
@@ -17314,6 +17264,53 @@ VULKAN_HPP_EXPORT namespace std
     }
   };
 
+  //=== VK_NV_application_driver_state ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceApplicationDriverStateFeaturesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceApplicationDriverStateFeaturesNV const & physicalDeviceApplicationDriverStateFeaturesNV ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStateFeaturesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStateFeaturesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStateFeaturesNV.applicationDriverState );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceApplicationDriverStatePropertiesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceApplicationDriverStatePropertiesNV const & physicalDeviceApplicationDriverStatePropertiesNV )
+      const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStatePropertiesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStatePropertiesNV.pNext );
+      for ( size_t i = 0; i < VK_UUID_SIZE; ++i )
+      {
+        VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceApplicationDriverStatePropertiesNV.driverStateCompatUUID[i] );
+      }
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::ApplicationDriverStateRestoreInfoNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::ApplicationDriverStateRestoreInfoNV const & applicationDriverStateRestoreInfoNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, applicationDriverStateRestoreInfoNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, applicationDriverStateRestoreInfoNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, applicationDriverStateRestoreInfoNV.restoreDataSize );
+      VULKAN_HPP_HASH_COMBINE( seed, applicationDriverStateRestoreInfoNV.pRestoreData );
+      return seed;
+    }
+  };
+
   //=== VK_KHR_shader_maximal_reconvergence ===
 
   template <>
@@ -18867,18 +18864,18 @@ VULKAN_HPP_EXPORT namespace std
   //=== VK_NV_cooperative_vector ===
 
   template <>
-  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorPropertiesNV>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorPropertiesEXT>
   {
-    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorPropertiesNV const & physicalDeviceCooperativeVectorPropertiesNV ) const
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorPropertiesEXT const & physicalDeviceCooperativeVectorPropertiesEXT ) const
       VULKAN_HPP_NOEXCEPT
     {
       std::size_t seed = 0;
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.sType );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.pNext );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.cooperativeVectorSupportedStages );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.cooperativeVectorTrainingFloat16Accumulation );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.cooperativeVectorTrainingFloat32Accumulation );
-      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesNV.maxCooperativeVectorComponents );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.cooperativeVectorSupportedStages );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.cooperativeVectorTrainingFloat16Accumulation );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.cooperativeVectorTrainingFloat32Accumulation );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorPropertiesEXT.maxCooperativeVectorComponents );
       return seed;
     }
   };
@@ -18899,19 +18896,19 @@ VULKAN_HPP_EXPORT namespace std
   };
 
   template <>
-  struct hash<VULKAN_HPP_NAMESPACE::CooperativeVectorPropertiesNV>
+  struct hash<VULKAN_HPP_NAMESPACE::CooperativeVectorPropertiesEXT>
   {
-    std::size_t operator()( VULKAN_HPP_NAMESPACE::CooperativeVectorPropertiesNV const & cooperativeVectorPropertiesNV ) const VULKAN_HPP_NOEXCEPT
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::CooperativeVectorPropertiesEXT const & cooperativeVectorPropertiesEXT ) const VULKAN_HPP_NOEXCEPT
     {
       std::size_t seed = 0;
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.sType );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.pNext );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.inputType );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.inputInterpretation );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.matrixInterpretation );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.biasInterpretation );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.resultType );
-      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesNV.transpose );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.inputType );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.inputInterpretation );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.matrixInterpretation );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.biasInterpretation );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.resultType );
+      VULKAN_HPP_HASH_COMBINE( seed, cooperativeVectorPropertiesEXT.transpose );
       return seed;
     }
   };
@@ -23654,6 +23651,22 @@ VULKAN_HPP_EXPORT namespace std
     }
   };
 
+  //=== VK_EXT_external_semaphore_drm_syncobj ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const &
+                              physicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.externalSemaphoreDrmSyncobj );
+      return seed;
+    }
+  };
+
   //=== VK_EXT_primitive_restart_index ===
 
   template <>
@@ -23761,6 +23774,40 @@ VULKAN_HPP_EXPORT namespace std
     }
   };
 
+  //=== VK_EXT_cooperative_vector ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorFeaturesEXT>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceCooperativeVectorFeaturesEXT const & physicalDeviceCooperativeVectorFeaturesEXT ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorFeaturesEXT.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorFeaturesEXT.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorFeaturesEXT.cooperativeVector );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorFeaturesEXT.cooperativeVectorTraining );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceCooperativeVectorFeaturesEXT.cooperativeVectorRobustBufferAccess );
+      return seed;
+    }
+  };
+
+  //=== VK_EXT_shader_early_and_late_fragment_tests ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const &
+                              physicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.shaderEarlyAndLateFragmentTests );
+      return seed;
+    }
+  };
+
   //=== VK_NV_private_data_base_handle ===
 
   template <>
@@ -23834,6 +23881,180 @@ VULKAN_HPP_EXPORT namespace std
       VULKAN_HPP_HASH_COMBINE( seed, bufferDeviceAddressAlignmentAllocateInfoVALVE.sType );
       VULKAN_HPP_HASH_COMBINE( seed, bufferDeviceAddressAlignmentAllocateInfoVALVE.pNext );
       VULKAN_HPP_HASH_COMBINE( seed, bufferDeviceAddressAlignmentAllocateInfoVALVE.alignment );
+      return seed;
+    }
+  };
+
+  //=== VK_NV_ycbcr_image_mipmaps ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceYcbcrImageMipmapsFeaturesNV>
+  {
+    std::size_t
+      operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceYcbcrImageMipmapsFeaturesNV const & physicalDeviceYcbcrImageMipmapsFeaturesNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceYcbcrImageMipmapsFeaturesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceYcbcrImageMipmapsFeaturesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceYcbcrImageMipmapsFeaturesNV.ycbcrImageMipmaps );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::YcbcrImageMipmapsImageFormatPropertiesNV>
+  {
+    std::size_t
+      operator()( VULKAN_HPP_NAMESPACE::YcbcrImageMipmapsImageFormatPropertiesNV const & ycbcrImageMipmapsImageFormatPropertiesNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, ycbcrImageMipmapsImageFormatPropertiesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, ycbcrImageMipmapsImageFormatPropertiesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, ycbcrImageMipmapsImageFormatPropertiesNV.multiLevelViews );
+      VULKAN_HPP_HASH_COMBINE( seed, ycbcrImageMipmapsImageFormatPropertiesNV.multiLevelYcbcrConversion );
+      VULKAN_HPP_HASH_COMBINE( seed, ycbcrImageMipmapsImageFormatPropertiesNV.preciseLevelDimensions );
+      return seed;
+    }
+  };
+
+  //=== VK_NV_video_encode_downsampled_pictures ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const &
+                              physicalDeviceVideoEncodeDownsampledPicturesFeaturesNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeDownsampledPicturesFeaturesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeDownsampledPicturesFeaturesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeDownsampledPicturesFeaturesNV.videoEncodeDownsampledPictures );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesCapabilitiesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesCapabilitiesNV const & videoEncodeDownsampledPicturesCapabilitiesNV ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.flags );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.supportedReferenceSources );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.minEncodeInputCodedExtent );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.supportedDownsampleFactors );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.requiredComponents );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesCapabilitiesNV.downsampledPictureGranularity );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeQualityLevelDownsampledPicturesPropertiesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeQualityLevelDownsampledPicturesPropertiesNV const &
+                              videoEncodeQualityLevelDownsampledPicturesPropertiesNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeQualityLevelDownsampledPicturesPropertiesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeQualityLevelDownsampledPicturesPropertiesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeQualityLevelDownsampledPicturesPropertiesNV.prefersDownsampledPictures );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeQualityLevelDownsampledPicturesPropertiesNV.preferredReferenceSource );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeQualityLevelDownsampledPicturesPropertiesNV.usedDownsampleFactors );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesInfoNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesInfoNV const & videoEncodeDownsampledPicturesInfoNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.downsampleFactors );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.downsampledInputPictureCount );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.pDownsampledInputPictures );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.filterClass );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.referenceSource );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesInfoNV.components );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesSessionCreateInfoNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPicturesSessionCreateInfoNV const & videoEncodeDownsampledPicturesSessionCreateInfoNV )
+      const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesSessionCreateInfoNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesSessionCreateInfoNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPicturesSessionCreateInfoNV.downsampleFactors );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPictureImageCreateInfoNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeDownsampledPictureImageCreateInfoNV const & videoEncodeDownsampledPictureImageCreateInfoNV ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPictureImageCreateInfoNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPictureImageCreateInfoNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeDownsampledPictureImageCreateInfoNV.downsampleFactors );
+      return seed;
+    }
+  };
+
+  //=== VK_NV_video_encode_rate_limited_quantization_map ===
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const &
+                              physicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV ) const VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, physicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV.videoEncodeRateLimitedQuantizationMap );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeRateLimitedQuantizationMapCapabilitiesNV>
+  {
+    std::size_t
+      operator()( VULKAN_HPP_NAMESPACE::VideoEncodeRateLimitedQuantizationMapCapabilitiesNV const & videoEncodeRateLimitedQuantizationMapCapabilitiesNV ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapCapabilitiesNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapCapabilitiesNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapCapabilitiesNV.rateLimitedDeltaFlags );
+      return seed;
+    }
+  };
+
+  template <>
+  struct hash<VULKAN_HPP_NAMESPACE::VideoEncodeRateLimitedQuantizationMapInfoNV>
+  {
+    std::size_t operator()( VULKAN_HPP_NAMESPACE::VideoEncodeRateLimitedQuantizationMapInfoNV const & videoEncodeRateLimitedQuantizationMapInfoNV ) const
+      VULKAN_HPP_NOEXCEPT
+    {
+      std::size_t seed = 0;
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapInfoNV.sType );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapInfoNV.pNext );
+      VULKAN_HPP_HASH_COMBINE( seed, videoEncodeRateLimitedQuantizationMapInfoNV.rateLimited );
       return seed;
     }
   };
